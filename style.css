@@ -78,7 +78,7 @@ main {
 .intro p {
   font-size: 15px;
   line-height: 1.7;
-  color: #8C8A83;
+  color: #A8A49C;
   margin-bottom: 12px;
 }
 
@@ -94,7 +94,7 @@ main {
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  color: #4A4A44;
+  color: #6A6A62;
   background: none;
   border: none;
   cursor: pointer;
@@ -132,14 +132,14 @@ main {
 .group-label p {
   font-size: 13px;
   line-height: 1.6;
-  color: #5A5A54;
+  color: #8C8A83;
 }
 
 .tally {
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 500;
-  color: #4A4A44;
+  color: #6A6A62;
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
   transition: color 0.2s;
@@ -155,7 +155,7 @@ main {
 .rejection-note {
   font-size: 13px;
   line-height: 1.65;
-  color: #6A6A62;
+  color: #8C8A83;
   padding: 12px 16px;
   margin-bottom: 12px;
   border-left: 2px solid #262A26;
