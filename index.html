@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Store Checklist</title>
+  <meta name="description" content="A checklist for getting your iOS app approved on the App Store. Built from 5 real rejections so you can skip the pain.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <span class="nav-title">app store checklist</span>
+      <span class="nav-progress" id="progress">0/0</span>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h1>The checklist I wish I had before my first submission.</h1>
+      <p>I got rejected 5 times. Each time I thought I'd covered everything, and each time Apple found something I missed. Some were obvious in hindsight, others were things I had no idea existed as requirements.</p>
+      <p>So I wrote it all down. Every item here is either something that got me rejected, or something I learned the hard way during the process. If even one of these saves you a rejection cycle, it was worth making.</p>
+      <div class="intro-meta">
+        <button class="reset-link" id="resetBtn">reset progress</button>
+      </div>
+    </section>
+
+    <!-- quick scan -->
+    <section class="group" data-section="quick-scan">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Before you hit submit</h2>
+          <p>If any of these apply to your app right now, you will get rejected. This is the 30-second gut check.</p>
+        </div>
+        <span class="tally" data-tally="quick-scan"></span>
+      </div>
+      <ol class="items" data-group="quick-scan">
+        <li>App has placeholder screens, "coming soon" text, or broken buttons</li>
+        <li>No Privacy Policy URL in App Store Connect</li>
+        <li>No Terms of Service link inside the app or on the listing</li>
+        <li>Subscriptions missing metadata, unclear pricing, or no restore button</li>
+        <li>Login required but no test account provided for the reviewer</li>
+        <li>Users can create accounts but cannot delete them in-app</li>
+        <li>UIBackgroundModes declares capabilities the app does not use</li>
+        <li>App sends data to a third-party AI without an explicit in-app consent prompt</li>
+        <li>Keyboard extension has zero functionality when Full Access is off</li>
+        <li>Keyboard extension has no globe button to switch keyboards</li>
+        <li>App does not work on iPad, even in iPhone compatibility mode</li>
+        <li>Paywall shows weekly calculated price more prominently than the actual billed amount</li>
+      </ol>
+    </section>
+
+    <!-- completeness -->
+    <section class="group" data-section="completeness">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>App completeness</h2>
+          <p>Most rejections are bugs. Apple reviews on real devices. If it crashes or gets stuck, it's an instant rejection.</p>
+        </div>
+        <span class="tally" data-tally="completeness"></span>
+      </div>
+      <ol class="items" data-group="completeness">
+        <li>No placeholder text, Lorem Ipsum, or "beta" labels anywhere</li>
+        <li>No dead-end screens or navigation that leads nowhere</li>
+        <li>Every button either does something or doesn't exist</li>
+        <li>Primary screens have real empty, loading, error, and populated states</li>
+        <li>Tested every flow end-to-end: onboarding through core action through settings</li>
+        <li>Tested every button on every screen</li>
+        <li>Tested clean install and upgrade install</li>
+        <li>Tested slow network and airplane mode without crashes</li>
+        <li>Tested on the oldest iOS version you support</li>
+        <li>No crashes on launch, during core flows, or on device rotation</li>
+        <li>Custom keyboard launches and works after enabling it in Settings</li>
+        <li>Custom keyboard still works after toggling Full Access on, off, and on again</li>
+        <li>Onboarding flow is completable from start to finish without getting stuck</li>
+      </ol>
+    </section>
+
+    <!-- ipad -->
+    <section class="group" data-section="ipad">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>iPad compatibility</h2>
+          <p>Apple reviews on iPad Air. Even iPhone-only apps run there in compatibility mode. Yours needs to work.</p>
+        </div>
+        <span class="tally" data-tally="ipad"></span>
+      </div>
+      <aside class="rejection-note">
+        I got rejected because onboarding elements overlapped on iPad, and because the text input on my tutorial screen didn't have a working keyboard on iPad. Both tested fine on iPhone.
+      </aside>
+      <ol class="items" data-group="ipad">
+        <li>Tested on iPad or iPad simulator, even with <code>supportsTablet: false</code></li>
+        <li>Onboarding screens render without overlapping or clipped content on larger screens</li>
+        <li>Text input fields work with the iPad keyboard layout</li>
+        <li>Scroll views and lists don't overflow or leave dead space</li>
+        <li>Modal and bottom sheets scale correctly</li>
+        <li>Keyboard extensions work on iPad's different keyboard layout</li>
+        <li>iPhone compatibility mode on iPad renders every screen acceptably</li>
+        <li>iPad screenshots provided if iPad is listed as supported in App Store Connect</li>
+      </ol>
+    </section>
+
+    <!-- extensions -->
+    <section class="group" data-section="extensions">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Extensions</h2>
+          <p>Keyboard extensions have strict, specific rules. I was rejected three separate times for extension issues alone.</p>
+        </div>
+        <span class="tally" data-tally="extensions"></span>
+      </div>
+      <aside class="rejection-note">
+        "The keyboard extension does not provide any functionality when the Full Access setting is toggled off." I got this twice. The first time I added a branded instruction screen. They rejected that too. They want actual functionality, not just a message.
+      </aside>
+      <ol class="items" data-group="extensions">
+        <li>Keyboard provides real functionality when Full Access is OFF, not just a help screen</li>
+        <li>Globe/next-keyboard button exists using <code>advanceToNextInputMode()</code></li>
+        <li>Globe button is positioned near where the system globe key normally appears</li>
+        <li>Keyboard works after toggling Full Access on, off, and on again</li>
+        <li>Keyboard doesn't crash on first launch after being added in Settings</li>
+        <li>Keyboard works on both iPhone and iPad</li>
+        <li>If network is required, the keyboard explains why Full Access is needed</li>
+        <li><code>RequestsOpenAccess</code> set to <code>true</code> in the extension's Info.plist</li>
+        <li>Extension only uses APIs permitted for extensions</li>
+        <li>App Groups entitlements match between the app and extension provisioning profiles</li>
+      </ol>
+    </section>
+
+    <!-- ai data -->
+    <section class="group" data-section="ai-data">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>AI and third-party data</h2>
+          <p>If your app touches AI or sends anything to an external service, Apple wants explicit consent shown in-app, not buried in your privacy policy.</p>
+        </div>
+        <span class="tally" data-tally="ai-data"></span>
+      </div>
+      <aside class="rejection-note">
+        "The app appears to share the user's personal data with a third-party AI service but does not clearly explain what data is sent, identify who it is sent to, and ask the user's permission." This was my second rejection. I had it in my privacy policy. That was not enough.
+      </aside>
+      <ol class="items" data-group="ai-data">
+        <li>In-app consent prompt appears before any data is sent to an external AI service</li>
+        <li>Consent states what data is being sent</li>
+        <li>Consent states who the data is sent to</li>
+        <li>Consent states whether data is stored and for how long</li>
+        <li>User must actively tap to agree. No silent defaults</li>
+        <li>If user declines, no data is sent and the app handles it gracefully</li>
+        <li>Privacy policy names every third-party service that receives user data</li>
+        <li>Privacy policy confirms each third-party provides equal data protection</li>
+        <li>This information exists in-app, not only in the privacy policy or terms</li>
+        <li>AI-generated content has safeguards, disclosure, and server-side rate limits</li>
+      </ol>
+    </section>
+
+    <!-- privacy -->
+    <section class="group" data-section="privacy">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Privacy and legal</h2>
+          <p>Permission strings, privacy policy completeness, data collection transparency.</p>
+        </div>
+        <span class="tally" data-tally="privacy"></span>
+      </div>
+      <aside class="rejection-note">
+        I had a "How did you find us?" screen that required a selection. Apple flagged it as collecting personal information not relevant to core functionality. Made it optional and added an "Other" choice.
+      </aside>
+      <ol class="items" data-group="privacy">
+        <li>Privacy Policy hosted at a public URL</li>
+        <li>Terms of Service hosted at a public URL</li>
+        <li>Both linked inside the app somewhere accessible</li>
+        <li>Privacy Policy URL added in App Store Connect</li>
+        <li>Support URL is live and working</li>
+        <li>Contact email is valid and monitored</li>
+        <li>Privacy Policy explains what data is collected, why, how, and how to delete it</li>
+        <li>Privacy Policy matches the App Privacy "nutrition label" answers</li>
+        <li>Permission purpose strings are specific, not generic</li>
+        <li>Purpose strings explain why and what for, with an example</li>
+        <li>Permissions requested only when the feature actually needs them</li>
+        <li>App still works if any permission is denied</li>
+        <li>ATT implemented if you track users</li>
+        <li>App Privacy nutrition label accurately reflects reality</li>
+        <li>No required collection of info irrelevant to core functionality</li>
+        <li>Optional data screens like "How did you find us?" allow skipping</li>
+        <li>Demographic collection screens explain why the data improves the experience</li>
+      </ol>
+    </section>
+
+    <!-- subscriptions -->
+    <section class="group" data-section="subscriptions">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Subscriptions and IAP</h2>
+          <p>Pricing clarity, restore flow, and making sure the reviewer can actually find every purchase option.</p>
+        </div>
+        <span class="tally" data-tally="subscriptions"></span>
+      </div>
+      <aside class="rejection-note">
+        Two issues here. First, my weekly equivalent price ("just $0.96/week") was displayed in a larger font than the actual yearly billed amount. Second, I had a discounted yearly offer that only appeared as an exit offer, and the reviewer couldn't find it. Explain every IAP path in your review notes.
+      </aside>
+      <ol class="items" data-group="subscriptions">
+        <li>All IAPs created with complete metadata in App Store Connect</li>
+        <li>Each IAP has review assets (screenshot + notes)</li>
+        <li>IAPs submitted for review with the build, not left in Draft</li>
+        <li>Billed amount is the most prominent price on the paywall (largest, boldest)</li>
+        <li>Calculated prices like "per week" are visually subordinate to the billed amount</li>
+        <li>No fake urgency or "limited-time" language</li>
+        <li>All digital features use IAP, no external payment links</li>
+        <li>Restore Purchases button exists and works</li>
+        <li>Manage Subscription link exists somewhere accessible</li>
+        <li>Hidden IAPs (exit offers, promos) have exact step-by-step instructions in Review Notes</li>
+        <li>Instructions for testing a new purchase if sandbox already has an active subscription</li>
+        <li>Paid Apps Agreement signed and active</li>
+        <li>Yearly plans show the full yearly price, not only a weekly/monthly equivalent</li>
+        <li>Free trial and auto-renewal terms clearly stated</li>
+      </ol>
+    </section>
+
+    <!-- accounts -->
+    <section class="group" data-section="accounts">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Accounts</h2>
+          <p>Account creation and deletion, login requirements.</p>
+        </div>
+        <span class="tally" data-tally="accounts"></span>
+      </div>
+      <ol class="items" data-group="accounts">
+        <li>Account deletion available in-app if account creation exists</li>
+        <li>Sign in with Apple offered if using any third-party social login</li>
+        <li>Real names not forced, usernames/nicknames allowed</li>
+        <li>Password reset and email verification tested and working</li>
+        <li>Anonymous auth explained in reviewer notes if applicable</li>
+      </ol>
+    </section>
+
+    <!-- community -->
+    <section class="group" data-section="community">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Community and UGC</h2>
+          <p>Required only if your app has social features, chat, or user-generated content.</p>
+        </div>
+        <span class="tally" data-tally="community"></span>
+      </div>
+      <ol class="items" data-group="community">
+        <li>Users can block other users</li>
+        <li>Users can report content or users</li>
+        <li>Reports are reviewable and actionable</li>
+        <li>Safety or community policy exists and is linked publicly</li>
+      </ol>
+    </section>
+
+    <!-- capabilities -->
+    <section class="group" data-section="capabilities">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Info.plist and capabilities</h2>
+          <p>Declare only what you use. Apple checks.</p>
+        </div>
+        <span class="tally" data-tally="capabilities"></span>
+      </div>
+      <aside class="rejection-note">
+        I had "audio" in my UIBackgroundModes from a template. The app doesn't play audio. Instant rejection.
+      </aside>
+      <ol class="items" data-group="capabilities">
+        <li>UIBackgroundModes only includes modes the app actually uses</li>
+        <li>Background audio declared only if the app plays audio in background</li>
+        <li>Background location declared only if the app uses location in background</li>
+        <li>No leftover entitlements from templates or earlier development</li>
+        <li>Export compliance and encryption declarations completed</li>
+        <li>App Group entitlements match between app and all extensions</li>
+        <li>Provisioning profiles include all declared entitlements</li>
+        <li>Age rating questionnaire completed accurately</li>
+      </ol>
+    </section>
+
+    <!-- business -->
+    <section class="group" data-section="business">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Business setup</h2>
+          <p>Agreements, tax forms, and banking. Must be done before paid features work in sandbox review.</p>
+        </div>
+        <span class="tally" data-tally="business"></span>
+      </div>
+      <ol class="items" data-group="business">
+        <li>Enrolled in Small Business Program (15% vs 30%)</li>
+        <li>Paid Apps Agreement signed and active</li>
+        <li>Tax forms completed with Submitted/Active status</li>
+        <li>Bank account added and marked usable</li>
+        <li>Export compliance completed</li>
+      </ol>
+    </section>
+
+    <!-- listing -->
+    <section class="group" data-section="listing">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Store listing</h2>
+          <p>Accurate, honest, and showing real app screens.</p>
+        </div>
+        <span class="tally" data-tally="listing"></span>
+      </div>
+      <ol class="items" data-group="listing">
+        <li>Description explains what the app does in the first 2-3 lines</li>
+        <li>Screenshots show real app usage, not splash screens or login pages</li>
+        <li>No mentions of competitors or unbuilt features</li>
+        <li>Keywords are relevant, no brand spam</li>
+        <li>Promotional text is accurate if used</li>
+        <li>Pricing and availability configured</li>
+      </ol>
+    </section>
+
+    <!-- localization -->
+    <section class="group" data-section="localization">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Localization</h2>
+          <p>Either complete it or remove it. Half-done locales will get flagged.</p>
+        </div>
+        <span class="tally" data-tally="localization"></span>
+      </div>
+      <ol class="items" data-group="localization">
+        <li>Every enabled locale has title, subtitle, description, and keywords translated</li>
+        <li>Localized screenshots provided where needed</li>
+        <li>Accidental locales removed or completed</li>
+      </ol>
+    </section>
+
+    <!-- design -->
+    <section class="group" data-section="design">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Design and UI</h2>
+          <p>If the interface is hard to use, Apple will reject it.</p>
+        </div>
+        <span class="tally" data-tally="design"></span>
+      </div>
+      <aside class="rejection-note">
+        "Parts of the app's user interface were crowded, laid out, or displayed in a way that made it difficult to use the app." This was on iPad, where my iPhone-optimized layouts fell apart.
+      </aside>
+      <ol class="items" data-group="design">
+        <li>No overlapping elements at any supported device size</li>
+        <li>Text legible at default font sizes</li>
+        <li>Touch targets at least 44x44pt</li>
+        <li>Nothing hidden behind notches, home indicators, or status bars</li>
+        <li>No misleading UI hiding real functionality</li>
+        <li>Safe area insets respected everywhere</li>
+        <li>App doesn't break with larger accessibility text sizes</li>
+      </ol>
+    </section>
+
+    <!-- content -->
+    <section class="group" data-section="content">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Content and IP</h2>
+        </div>
+        <span class="tally" data-tally="content"></span>
+      </div>
+      <ol class="items" data-group="content">
+        <li>No copyrighted content you don't own</li>
+        <li>No misleading UI hiding functionality</li>
+        <li>AI/LLM usage has safeguards, disclosure, and rate limits</li>
+      </ol>
+    </section>
+
+    <!-- reviewer -->
+    <section class="group" data-section="reviewer">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Reviewer access</h2>
+          <p>Make their job easy. The less they have to guess, the more likely they approve.</p>
+        </div>
+        <span class="tally" data-tally="reviewer"></span>
+      </div>
+      <aside class="rejection-note">
+        My very first rejection was "we need additional information to continue the review." They wanted a screen recording, a description of the app's purpose, test instructions, a list of external services, and regional availability info. I should have provided all of this upfront.
+      </aside>
+      <ol class="items" data-group="reviewer">
+        <li>Test account credentials provided if login is needed</li>
+        <li>Clear step-by-step instructions for using the core feature</li>
+        <li>Screen recording linked if the flow isn't obvious (highly recommended for v1)</li>
+        <li>App's purpose and the problem it solves described in review notes</li>
+        <li>All external services listed (AI, auth, analytics, payments)</li>
+        <li>Regional consistency confirmed, or differences explained</li>
+        <li>Complex flows have individual step-by-step instructions</li>
+        <li>Hidden IAPs have exact navigation instructions</li>
+        <li>Special requirements (hardware, location) explained</li>
+        <li>Anonymous auth stated explicitly so they don't look for a login</li>
+      </ol>
+    </section>
+
+    <!-- final -->
+    <section class="group" data-section="final">
+      <div class="group-head">
+        <div class="group-label">
+          <h2>Final pass</h2>
+          <p>One last sweep before you press Submit for Review.</p>
+        </div>
+        <span class="tally" data-tally="final"></span>
+      </div>
+      <ol class="items" data-group="final">
+        <li>Build matches the listing: features, screenshots, and copy all align</li>
+        <li>All listing URLs load and don't 404</li>
+        <li>No placeholders anywhere in the app or listing</li>
+        <li>Core use case completable in under 60 seconds</li>
+        <li>Re-read every previous rejection and confirmed each issue is resolved</li>
+        <li>Tested on a physical device</li>
+        <li>Tested on iPad</li>
+        <li>Ready to respond quickly if Apple asks for changes</li>
+        <li>Review Notes are thorough and include everything from the Reviewer Access section</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made by <a href="https://github.com/acarsondave" target="_blank" rel="noopener">Acarson</a> after too many rejection emails.</p>
+    <p><a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener">Apple Review Guidelines</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
